@@ -1,0 +1,5 @@
+**/build/**
+.vscode/*
+**/target/**
+*.class
+**/.vs/**
