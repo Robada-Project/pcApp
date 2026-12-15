@@ -38,10 +38,22 @@ See more about building simpleble here: https://docs.simpleble.org/simpleble/usa
 Once all of the dependencies are setup, run `cmake -B build -S .` in the robada-pcApp folder.
 
 This sets up CMake with 'build' as the output folder.
+
 In theory, the development environment should now be set up.
 
 To build the project run `cmake --build build -j4`. If all goes well, you should find the executables somewhere in the build folder. Namely: `pcApp`, `pcAppConsole`, and (for now) `bleTest`. The first time will take a while, as wxWidgets and simpleBLE need to be built, but it shouldn't have to be built after the first time.
 
-On Windows, if using visual studio as the build system, run `cmake --build build --config Release`
-(This is because I installed simpleble wrong when I did it on my machine, if you do it properly you shouldn't need the --config. TODO: FIX AND REMOVE THIS)
+## Project Structure
+
+![a diagram showing the pcApp's structure](Robada_pcApp_Structure.png "pcApp Structure")
+
+pcApp produces two programs, pcAppConsole and pcApp, the latter of which is a GUI application.
+To facilitate this, as well as bluetooth communication with robada, the project is split into 5 parts:
+- FCLI: CLI 'library'. 
+- Shared: a library containing components that are shared between pcApp and pcAppConsole, like the robada CLI implementation, since this is available in the GUI. Currently shared and FCLI are found together in a folder called cli.
+- RobadaLib: a library for interacting with robada using simpleBLE.
+- Console: the console application itself. Just a single file currently
+- GUI: the GUI application.
+
+FCLI and RobadaLib could be used for other purposes, and my intent is to split them into their own repositories soon.
 

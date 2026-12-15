@@ -6,6 +6,9 @@
     #include <wx/wx.h>
 #endif
 
+// Yeah, you can tell this is still essentially an overgrown hello world program, can't you.
+// this is just a button you can click, basically. 
+
 class TestPanel :public wxPanel
 {
 private:

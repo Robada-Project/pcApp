@@ -6,6 +6,9 @@
     #include <wx/wx.h>
 #endif
 
+// This just defines the app itself. the examples had this all in one header,
+// and this is pretty short for a header so maybe I should've done the same?
+
 class MyApp : public wxApp
 {
 public:

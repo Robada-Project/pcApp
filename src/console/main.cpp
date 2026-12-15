@@ -2,7 +2,7 @@
 #include <cstdlib>
 #include <robadaCLI/Engine.h>
 
-void registerConsoleCommands(cli::Engine& engine)
+void registerConsoleCommands(fcli::Engine& engine)
 {
     engine.addCommand(nullptr, "clear")
         ->setDescription("Clears the console.")
