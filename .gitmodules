@@ -4,3 +4,6 @@
 [submodule "simpleble"]
 	path = simpleble
 	url = https://github.com/simpleble/simpleble.git
+[submodule "FCLI"]
+	path = FCLI
+	url = https://github.com/Robada-Project/FCLI.git

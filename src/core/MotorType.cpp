@@ -1,4 +1,4 @@
-#include <robadaCLI/MotorType.h>
+#include <MotorType.h>
 #include <Motor.h>
 using namespace robadaCLI;
 

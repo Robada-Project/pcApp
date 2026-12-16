@@ -1,8 +1,8 @@
-#include "robadaCLI/Engine.h"
-#include "cli/Engine.h"
-#include "cli/Builtins.h"
+#include "Engine.h"
+#include "FCLI/Engine.h"
+#include "FCLI/Builtins.h"
 #include "RobadaLib.h"
-#include "robadaCLI/MotorType.h"
+#include "MotorType.h"
 
 namespace robadaCLI
 {

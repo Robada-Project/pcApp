@@ -2,7 +2,10 @@ cmake_minimum_required(VERSION 3.28)
 
 project(robada-pcApp LANGUAGES CXX)
 set (CMAKE_CXX_STANDARD 23)
+
 set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON) # this is important for making shared libraries work on windows.
+
+
 
 # Warnings
 # if (MSVC)
@@ -26,25 +29,30 @@ set(wxBUILD_SHARED OFF)     # For whatever reason wxWidgets doesn't seem to work
                             # (https://forums.wxwidgets.org/viewtopic.php?t=50339)
 add_subdirectory(wxWidgets)
 
+# FCLI
+set(FCLI_USE_EXAMPLES OFF)
+add_subdirectory(FCLI)
+
+
+
 # RobadaLib
 add_library(robadaLib SHARED "src/robadaLib/private/RequestQueue.cpp" 
 "src/robadaLib/public/RobadaLib.cpp" "src/robadaLib/public/Robada.cpp" "src/robadaLib/public/Motor.cpp")
 target_include_directories(robadaLib PUBLIC "include/robadaLib")
 target_link_libraries(robadaLib simpleble::simpleble)
 
+# pcAppCore
+# shared code that both the console and gui versions use.
+add_library(pcAppCore SHARED 
+"src/core/Engine.cpp" "src/core/MotorType.cpp")
+
+target_include_directories(pcAppCore PUBLIC "include/core")
+target_include_directories(pcAppCore PUBLIC "include/robadaLib/public")
+#target_include_directories(pcAppCore PUBLIC "FCLI/include")
 
 
-# cliLib
-# cliLib, as it stands currently, is composed of two parts. A general purpose cli 'engine' of sorts, and tooling for it to be used for robada.
-# since it's wrapped up as one library, it depends on robadaLib. Honestly the pure cli part could be split off into it's own (small) project entirely.
-add_library(cliLib SHARED "src/cliLib/cli/Engine.cpp" "src/cliLib/cli/HasHelpInfo.cpp" "src/cliLib/cli/Builtins.cpp"
-"src/cliLib/cli/argument/Argument.cpp" "src/cliLib/cli/argument/ArgumentType.cpp"  
-"src/cliLib/cli/command/CommandGroup.cpp" "src/cliLib/cli/command/Command.cpp" 
-"src/cliLib/robadaCLI/Engine.cpp" "src/cliLib/robadaCLI/MotorType.cpp")
-
-target_include_directories(cliLib PUBLIC "include/cliLib")
-target_include_directories(robadaLib PUBLIC "include/robadaLib/public")
-target_link_libraries(cliLib robadaLib)
+target_link_libraries(pcAppCore robadaLib)
+target_link_libraries(pcAppCore FCLI)
 
 
 # GUI pcApp
@@ -52,15 +60,16 @@ add_executable(pcApp WIN32 "src/gui/main.cpp" "src/gui/TestPanel.cpp" "src/gui/C
 
 target_include_directories(pcApp PUBLIC "include/gui")
 target_include_directories(pcApp PUBLIC "include/robadaLib/public")
-target_include_directories(pcApp PUBLIC "include/cliLib")
+target_include_directories(pcApp PUBLIC "include/core")
 
 target_link_libraries(pcApp robadaLib)
-target_link_libraries(pcApp cliLib)
+target_link_libraries(pcApp pcAppCore)
 target_link_libraries(pcApp  wx::net wx::core wx::base)
 
 # Console pcApp
 add_executable(pcAppConsole "src/console/main.cpp")
 target_include_directories(pcAppConsole PUBLIC "include/console")
-target_include_directories(pcAppConsole PUBLIC "include/cliLib")
-target_link_libraries(pcAppConsole cliLib)
+target_include_directories(pcAppConsole PUBLIC "include/core")
+
+target_link_libraries(pcAppConsole pcAppCore)
 target_link_libraries(pcAppConsole ${wxWidgets_LIBRARIES})

@@ -1,6 +1,6 @@
 #include <iostream>
 #include <cstdlib>
-#include <robadaCLI/Engine.h>
+#include <Engine.h>
 
 void registerConsoleCommands(fcli::Engine& engine)
 {
@@ -23,6 +23,7 @@ void registerConsoleCommands(fcli::Engine& engine)
 
 int main(void)
 {
+    std::cout<<"Huh!\n";
     try
     {
         robadaCLI::Engine parser(std::cin, std::cout);
