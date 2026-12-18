@@ -1,11 +1,12 @@
 #pragma once
-#include <simpleble/SimpleBLE.h>
-#include <robadaLib/RequestQueue.h>
 #include <robadaLib/Motor.h>
 #define ROBADA_MOTOR_COUNT 2
 
 namespace robada
 {
+    // forward declare private members
+    class RequestQueue;
+
     class Robada
     {
     private:

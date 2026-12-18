@@ -84,7 +84,20 @@ void ConsolePanel::OnUserInput(wxCommandEvent& event)
     // Run the console command asyncronously.
     std::thread thread([&]()
     {
-        bool toReturn = cliEngine->interpret();
+        int toReturn;
+        try
+        {
+            toReturn = cliEngine->interpret();
+        }
+        catch(const std::exception& e)
+        {
+            // The way we're handling everything going wrong is rather... it's bad.
+            // We use the output to transmit the error text, and have the toreturn value signal -1 as an error.
+            // I'm not a fan of this.
+            output->str("");
+            *output << "pcApp crashed with the following exception: "<< e.what() << "\nPlease restart the application.";
+            toReturn = -1; // -1 means everything broke.
+        }
 
         // send an event...
         wxCommandEvent* event = new wxCommandEvent(EVT_CLI_COMMAND_FINISHED);
@@ -105,6 +118,16 @@ void ConsolePanel::OnUserInput(wxCommandEvent& event)
 
 void ConsolePanel::OnCommandFinished(wxCommandEvent& event)
 {
+
+
+
+    if(event.GetInt() == -1)
+    {
+        // Okay, things are probably busted, then.
+        (new wxMessageDialog(this, output->str()))->ShowModal();
+        return;
+    }
+
     // append output.
     textCtrl->AppendText(output->str());
     output->str("");

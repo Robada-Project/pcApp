@@ -1,10 +1,12 @@
 #pragma once
 #include <memory>
 #include <robadaLib/Robada.h>
-#include <robadaLib/RequestQueue.h>
 
 namespace robada
 {
+    // forward declare private members
+    class RequestQueue;
+
     // Singleton class that represents the library as a whole.
     class RobadaLib
     {
@@ -12,16 +14,13 @@ namespace robada
         static std::unique_ptr<RobadaLib> instance;
 
         std::mutex lock;
-        RequestQueue requestQueue;
+        std::unique_ptr<RequestQueue> requestQueue;
         std::unique_ptr<Robada> robada;
 
     private:
         RobadaLib();
     public:
         static RobadaLib& getInstance();
-
-        // test function.
-        std::future<void> sleep();
 
         bool isRobadaConnected();
         

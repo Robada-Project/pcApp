@@ -7,7 +7,7 @@
 #include <iostream>
 #include <sstream>
 #include <memory>
-#include <Engine.h>
+#include <robadaCLI/Engine.h>
 #include <wx/textctrl.h>
 #include <wx/panel.h>
 #include <wx/textctrl.h>

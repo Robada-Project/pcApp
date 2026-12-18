@@ -1,4 +1,5 @@
 #include <robadaLib/Robada.h>
+#include <robadaLib/RequestQueue.h>
 
 using namespace robada;
 

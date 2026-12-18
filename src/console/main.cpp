@@ -1,6 +1,6 @@
 #include <iostream>
 #include <cstdlib>
-#include <Engine.h>
+#include <robadaCLI/Engine.h>
 
 void registerConsoleCommands(fcli::Engine& engine)
 {
@@ -11,7 +11,6 @@ void registerConsoleCommands(fcli::Engine& engine)
 #ifdef WINDOWS
         std::system("cls");
 #else
-        // Assume POSIX
         std::system ("clear");
 #endif
         return true;

@@ -1,4 +1,5 @@
 #include <robadaLib/RobadaLib.h>
+#include <robadaLib/RequestQueue.h>
 #include <chrono>
 #include <thread>
 #include <iostream>
@@ -10,8 +11,8 @@ using namespace robada;
 
 std::unique_ptr<RobadaLib> RobadaLib::instance(nullptr);
 
-RobadaLib::RobadaLib(): requestQueue(), lock(), robada(nullptr)
-{
+RobadaLib::RobadaLib(): requestQueue(new RequestQueue()), lock(), robada(nullptr)
+{ 
 }
 
 RobadaLib& RobadaLib::getInstance()
@@ -24,15 +25,6 @@ RobadaLib& RobadaLib::getInstance()
     // can't use make unique here because the constructor is private.
     instance = std::unique_ptr<RobadaLib>(new RobadaLib());
     return *instance;
-}
-
-std::future<void> RobadaLib::sleep()
-{
-    return requestQueue.submitRequest<void>(
-        []()->void {
-            std::this_thread::sleep_for(std::chrono::milliseconds(3000));
-            
-        });
 }
 
 bool RobadaLib::isRobadaConnected()
@@ -57,7 +49,7 @@ std::future<bool> RobadaLib::connectRobada(int timeoutMilliseconds)
 {
     const static std::string DEVICE_NAME ="Robada";
 
-    return requestQueue.submitRequest<bool>(
+    return requestQueue->submitRequest<bool>(
     [&]()->bool 
     {
         if(robada.get() != nullptr)
@@ -98,7 +90,7 @@ std::future<bool> RobadaLib::connectRobada(int timeoutMilliseconds)
         adapter.scan_for(timeoutMilliseconds);
         if(foundRobada)
         {
-            robada = std::make_unique<Robada>(requestQueue, device);
+            robada = std::make_unique<Robada>(*requestQueue, device);
         }
 
         return foundRobada;
@@ -110,7 +102,7 @@ std::future<bool> RobadaLib::connectRobada(int timeoutMilliseconds)
 std::future<void> RobadaLib::disconnectRobada()
 {
 
-    return requestQueue.submitRequest<void>(
+    return requestQueue->submitRequest<void>(
     [&]()->void {
         robada.reset();
     });

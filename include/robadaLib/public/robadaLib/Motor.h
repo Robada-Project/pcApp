@@ -1,12 +1,13 @@
 #pragma once
 #include <simpleble/SimpleBLE.h>
 #include <future>
-#include <robadaLib/RequestQueue.h>
-
 
 // represents a motor on Robada
 namespace robada
 {
+    // forward declare private members
+    class RequestQueue;
+
     enum class Motors
     {
         BASE,
