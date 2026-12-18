@@ -1,5 +1,5 @@
 #include <MotorType.h>
-#include <Motor.h>
+#include <robadaLib/Motor.h>
 using namespace robadaCLI;
 
 MotorType::MotorType(): ArgumentType("motor", "A motor on robada. Valid values are base or shoulder."){}

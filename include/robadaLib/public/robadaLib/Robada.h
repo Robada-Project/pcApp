@@ -1,7 +1,7 @@
 #pragma once
 #include <simpleble/SimpleBLE.h>
-#include <private/RequestQueue.h>
-#include <public/Motor.h>
+#include <robadaLib/RequestQueue.h>
+#include <robadaLib/Motor.h>
 #define ROBADA_MOTOR_COUNT 2
 
 namespace robada

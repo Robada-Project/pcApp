@@ -1,7 +1,7 @@
 #include "Engine.h"
 #include "FCLI/Engine.h"
 #include "FCLI/Builtins.h"
-#include "RobadaLib.h"
+#include "robadaLib/RobadaLib.h"
 #include "MotorType.h"
 
 namespace robadaCLI

@@ -1,7 +1,7 @@
 #pragma once
 #include <memory>
-#include <public/Robada.h>
-#include <private/RequestQueue.h>
+#include <robadaLib/Robada.h>
+#include <robadaLib/RequestQueue.h>
 
 namespace robada
 {

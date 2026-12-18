@@ -1,7 +1,7 @@
 #pragma once
 #include <simpleble/SimpleBLE.h>
 #include <future>
-#include <private/RequestQueue.h>
+#include <robadaLib/RequestQueue.h>
 
 
 // represents a motor on Robada

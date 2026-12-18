@@ -1,4 +1,4 @@
-#include <public/Motor.h>
+#include <robadaLib/Motor.h>
 
 using namespace robada;
 

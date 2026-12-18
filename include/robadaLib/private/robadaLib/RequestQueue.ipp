@@ -1,5 +1,5 @@
 #pragma once
-#include <private/RequestQueue.h>
+#include <robadaLib/RequestQueue.h>
 
 using namespace robada;
 

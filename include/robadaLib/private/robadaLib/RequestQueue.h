@@ -81,5 +81,5 @@ namespace robada
     };
 }
 
-#include <private/Request.ipp>
-#include <private/RequestQueue.ipp>
+#include <robadaLib/Request.ipp>
+#include <robadaLib/RequestQueue.ipp>

@@ -36,9 +36,10 @@ add_subdirectory(FCLI)
 
 
 # RobadaLib
-add_library(robadaLib SHARED "src/robadaLib/private/RequestQueue.cpp" 
-"src/robadaLib/public/RobadaLib.cpp" "src/robadaLib/public/Robada.cpp" "src/robadaLib/public/Motor.cpp")
-target_include_directories(robadaLib PUBLIC "include/robadaLib")
+add_library(robadaLib SHARED "src/robadaLib/private/robadaLib/RequestQueue.cpp" 
+"src/robadaLib/public/robadaLib/RobadaLib.cpp" "src/robadaLib/public/robadaLib/Robada.cpp" "src/robadaLib/public/robadaLib/Motor.cpp")
+target_include_directories(robadaLib PUBLIC "include/robadaLib/private")
+target_include_directories(robadaLib PUBLIC "include/robadaLib/public")
 target_link_libraries(robadaLib simpleble::simpleble)
 
 # pcAppCore

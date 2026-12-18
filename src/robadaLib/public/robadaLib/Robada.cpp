@@ -1,4 +1,4 @@
-#include <public/Robada.h>
+#include <robadaLib/Robada.h>
 
 using namespace robada;
 
