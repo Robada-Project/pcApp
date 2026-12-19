@@ -8,17 +8,10 @@
 using namespace core;
 using namespace robada;
 
-GamepadMode::GamepadMode(float maxSpeed)
-    : lock(), controller(), maxSpeed(maxSpeed) 
+GamepadMode::GamepadMode(float maxSpeed, wxJoystick* joystick)
+    : lock(), controller(joystick), maxSpeed(maxSpeed), running(false)
 {
-    if(wxJoystick::GetNumberJoysticks() == 0)
-    {
-        throw GamepadException("No Gamepads connected.\n");
-    }
-    
-    // Okay, try to connect a gamepad.
-    controller = std::make_unique<wxJoystick>();
-    std::cout<<"Made the joystick crazy!!!!\n";
+
 }
 
 
@@ -27,19 +20,27 @@ void GamepadMode::start()
 {
     std::unique_lock l(lock);
 
-    //if(controller.get()!=nullptr) throw GamepadException("Gamepad mode already on.\n");
+    if(controller.get() == nullptr) throw GamepadException("Gamepad support not available in the console. Use the GUI.\n");
 
-    // Make sure it's good enough for us
-    if(controller->GetNumberAxes()>=1)
+    if(running) throw GamepadException("Gamepad mode already on.\n");
+
+    if(wxJoystick::GetNumberJoysticks() == 0)
     {
-        controller.reset(); // reset the controller so the class remains in a good state.
+        throw GamepadException("No Gamepads connected.\n");
+    }
+    
+    // Okay, try to connect a gamepad.
+    // Make sure it's good enough for us
+    if(controller->GetNumberAxes()<2)
+    {
+        running = false;
         std::ostringstream error;
         error << "Gamepad "<< controller->GetProductName()<<" does not have enough axes.\n";
         throw GamepadException(error.str());
     }
 
-
     // let's get a move on!
+    running = true;
     std::thread th(&GamepadMode::onRun, this);
     th.detach();
 }
@@ -50,12 +51,16 @@ void GamepadMode::onRun()
     int baseMin = controller->GetXMin();
     int baseMax = controller->GetXMax();
 
-    while(controller.get()!=nullptr)
+    int shoulderMin = controller->GetYMin();
+    int shoulderMax = controller->GetYMax();
+
+    while(running)
     {
         if(!controller->IsOk()) break;
 
         // poll controller
         float baseSpeed = getOutputLevel(controller->GetPosition(0), baseMin, baseMax);
+        float shoulderSpeed = getOutputLevel(controller->GetPosition(1), shoulderMin, shoulderMax);
 
         // set the motor speeds.
         if(!RobadaLib::getInstance().isRobadaConnected())
@@ -68,13 +73,15 @@ void GamepadMode::onRun()
 
         robada::Robada& robada = RobadaLib::getInstance().getRobada();
         robada.getMotor(Motors::BASE).setPwmSpeed(baseSpeed).get();
+        robada.getMotor(Motors::SHOULDER).setPwmSpeed(shoulderSpeed).get();
+
 
         // take a nap
-        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        std::this_thread::sleep_for(std::chrono::milliseconds(30));
         lock.lock();
     }
 
-    controller.reset();
+    running = false;
     lock.unlock();
 }
 
@@ -88,13 +95,13 @@ void GamepadMode::stop()
 {
     std::unique_lock l(lock);
 
-    controller.reset();
+    running = false;
 }
 
 bool GamepadMode::isRunning()
 {
     std::unique_lock l(lock);
-    return controller.get() != nullptr;
+    return running;
 }
 
 // get name of controller, if controller mode is activated.
@@ -102,7 +109,7 @@ std::string GamepadMode::getGamepadName()
 {
     std::unique_lock l(lock);
 
-    if(controller.get()==nullptr) throw GamepadException("Gamepad isn't being used.\n");
+    if(!running) throw GamepadException("Gamepad isn't being used.\n");
 
     return controller->GetProductName().ToStdString();
 }

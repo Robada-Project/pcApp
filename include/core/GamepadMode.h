@@ -19,11 +19,12 @@ namespace core
     private:
         float maxSpeed;
         std::mutex lock;
+        bool running;
         std::unique_ptr<wxJoystick> controller;
 
         
     public:
-        GamepadMode(float maxSpeed);
+        GamepadMode(float maxSpeed, wxJoystick* joystick);
         // attempts to start a seperate thread to poll the controller and control the robot.
         // Throws an exception for an invalid controller.
         void start();

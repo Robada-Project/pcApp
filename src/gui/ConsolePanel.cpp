@@ -6,7 +6,7 @@ wxDEFINE_EVENT(EVT_CLI_CLEAR, wxCommandEvent);
 
 
 
-ConsolePanel::ConsolePanel(wxWindow* parent, wxFrame* mainWindow): wxPanel(parent), mainWindow(mainWindow)
+ConsolePanel::ConsolePanel(wxWindow* parent, wxFrame* mainWindow, wxJoystick* joystick): wxPanel(parent), mainWindow(mainWindow)
 {
     auto sizer = new wxGridSizer(1);
     textCtrl = new wxTextCtrl(this, wxID_ANY, "", 
@@ -20,7 +20,7 @@ ConsolePanel::ConsolePanel(wxWindow* parent, wxFrame* mainWindow): wxPanel(paren
     output = std::make_unique<std::ostringstream>();
     try
     {   
-        cliEngine = std::make_unique<robadaCLI::Engine>(*input, *output);
+        cliEngine = std::make_unique<robadaCLI::Engine>(*input, *output, joystick);
         cliEngine->addCommand(nullptr, "clear")
             ->setDescription("Clears the CLI window.")
             ->setImplementation(

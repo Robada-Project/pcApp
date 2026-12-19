@@ -24,7 +24,7 @@ int main(void)
 {
     try
     {
-        robadaCLI::Engine parser(std::cin, std::cout);
+        robadaCLI::Engine parser(std::cin, std::cout, nullptr);
         registerConsoleCommands(parser);
         parser.initialize();
 

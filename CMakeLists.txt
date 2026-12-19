@@ -26,7 +26,7 @@ set(wxUSE_STL ON)           # Seems like a good idea.
 set(wxUSE_DETECT_SM OFF)    # This is an option for the wxgtk part of wxWidgets. Got some strange linker error so I disabled the feature it was coming from. 
                             # This should only do anything on linux.
 set(wxBUILD_SHARED OFF)     # For whatever reason wxWidgets doesn't seem to work as dynamic libraries on Windows for me? 
-                            # (https://forums.wxwidgets.org/viewtopic.php?t=50339)
+                            # (https://forums.wxwidgets.org/viewtopic.php?t=50339)z
 add_subdirectory(wxWidgets)
 
 # FCLI

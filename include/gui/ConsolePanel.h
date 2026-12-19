@@ -11,6 +11,7 @@
 #include <wx/textctrl.h>
 #include <wx/panel.h>
 #include <wx/textctrl.h>
+#include <wx/joystick.h>
 
 wxDECLARE_EVENT(EVT_CLI_COMMAND_FINISHED, wxCommandEvent);
 wxDECLARE_EVENT(EVT_CLI_CLEAR, wxCommandEvent);
@@ -50,7 +51,7 @@ private:
     wxTextPos userStartPosition;
 
 public:
-    ConsolePanel(wxWindow* parent, wxFrame* mainWindow);
+    ConsolePanel(wxWindow* parent, wxFrame* mainWindow, wxJoystick* joystick);
 private:
     void OnTextChanged(wxCommandEvent& event);
     void OnUserInput(wxCommandEvent& event);

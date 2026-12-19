@@ -10,7 +10,7 @@ namespace robadaCLI
     private:
         core::GamepadMode gamepadMode;
     public:
-        Engine(std::istream& input, std::ostream& output);
+        Engine(std::istream& input, std::ostream& output, wxJoystick* joystick);
     private:
         // register commands that are shared between GUI and CLI.
         void registerSharedCommands();

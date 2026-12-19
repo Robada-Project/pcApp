@@ -11,9 +11,9 @@ namespace robadaCLI
 {
     
 
-    Engine::Engine(std::istream& input, std::ostream& output) 
+    Engine::Engine(std::istream& input, std::ostream& output, wxJoystick* joystick) 
         : fcli::Engine(input, output, "Robada CLI", "Software for controlling the 3-axis robot Robada.\n\"exit\" or \"quit\" to exit."),
-        gamepadMode(.5)
+        gamepadMode(.8, joystick)
     {
         addType(Types::MOTOR, new MotorType()); 
         registerSharedCommands();  
@@ -37,12 +37,12 @@ namespace robadaCLI
 
         addCommand(robada, "connect")
             ->setDescription("Attempt to connect to Robada.")
-            ->addOptionalArgument("Timeout", "The number of seconds to listen for Robada. Default: 3",
+            ->addOptionalArgument("Timeout", "The number of seconds to listen for Robada. Default: 2",
                                     fcli::builtins::Types::DOUBLE)
             ->setImplementation(COMMAND
             {
                 double* timeoutSecondsPtr = static_cast<double*>(args["Timeout"]);
-                double timeoutSeconds = 3;
+                double timeoutSeconds = 2;
                 if(timeoutSecondsPtr !=nullptr) timeoutSeconds = *timeoutSecondsPtr;
                 
                 std::future<bool> result = RobadaLib::getInstance().connectRobada(timeoutSeconds*1000);
