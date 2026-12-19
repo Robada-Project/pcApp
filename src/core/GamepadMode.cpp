@@ -1,4 +1,4 @@
-#include <GamePadMode.h>
+#include <GamepadMode.h>
 #include <robadaLib/Motor.h>
 #include <robadaLib/RobadaLib.h>
 
@@ -10,17 +10,7 @@ using namespace robada;
 
 GamepadMode::GamepadMode(float maxSpeed)
     : lock(), controller(), maxSpeed(maxSpeed) 
-{}
-
-
-
-void GamepadMode::start()
 {
-    std::unique_lock l(lock);
-
-    if(controller.get()!=nullptr) throw GamepadException("Gamepad mode already on.\n");
-
-
     if(wxJoystick::GetNumberJoysticks() == 0)
     {
         throw GamepadException("No Gamepads connected.\n");
@@ -28,6 +18,16 @@ void GamepadMode::start()
     
     // Okay, try to connect a gamepad.
     controller = std::make_unique<wxJoystick>();
+    std::cout<<"Made the joystick crazy!!!!\n";
+}
+
+
+
+void GamepadMode::start()
+{
+    std::unique_lock l(lock);
+
+    //if(controller.get()!=nullptr) throw GamepadException("Gamepad mode already on.\n");
 
     // Make sure it's good enough for us
     if(controller->GetNumberAxes()>=1)
