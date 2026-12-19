@@ -12,7 +12,8 @@ namespace robadaCLI
     
 
     Engine::Engine(std::istream& input, std::ostream& output) 
-        : fcli::Engine(input, output, "Robada CLI", "Software for controlling the 3-axis robot Robada.\n\"exit\" or \"quit\" to exit.")
+        : fcli::Engine(input, output, "Robada CLI", "Software for controlling the 3-axis robot Robada.\n\"exit\" or \"quit\" to exit."),
+        gamepadMode(.5)
     {
         addType(Types::MOTOR, new MotorType()); 
         registerSharedCommands();  
@@ -68,7 +69,7 @@ namespace robadaCLI
         
         addCommand(robada, "disconnect")
             ->setDescription("Disconnect from Robada.")
-            ->setImplementation(COMMAND
+            ->setImplementation([&](fcli::UserArgs args, std::ostream& out)->bool
             {
                
                 if(!RobadaLib::getInstance().isRobadaConnected())
@@ -77,6 +78,7 @@ namespace robadaCLI
                     return true;
                 }
 
+                gamepadMode.stop();
                 RobadaLib::getInstance().disconnectRobada().get();
                 out<<"Robada disconnected.\n";
                 return true;
@@ -88,7 +90,7 @@ namespace robadaCLI
             ->setDescription("Commands related to pwm motor control, the lowest-level control available.");
         
 
-           addCommand(pwm, "status")
+        addCommand(pwm, "status")
             ->setDescription("Get speed of all motors at once.")
             ->setImplementation(COMMAND
             {
@@ -107,9 +109,9 @@ namespace robadaCLI
              
             });
 
-            addCommand(pwm, "stop")
+        addCommand(pwm, "stop")
             ->setDescription("Stop all motors.")
-            ->setImplementation(COMMAND
+            ->setImplementation([&](fcli::UserArgs args, std::ostream& out)->bool
             {
                
                 if(!RobadaLib::getInstance().isRobadaConnected())
@@ -118,6 +120,7 @@ namespace robadaCLI
                     return true;
                 }
 
+                gamepadMode.stop();
                 robada::Robada& robada = RobadaLib::getInstance().getRobada();        
                 robada.getMotor(robada::Motors::BASE).setPwmSpeed(0.0f).get();
                 robada.getMotor(robada::Motors::SHOULDER).setPwmSpeed(0.0f).get();
@@ -127,7 +130,7 @@ namespace robadaCLI
             });
 
 
-            addCommand(pwm, "get")
+        addCommand(pwm, "get")
             ->setDescription("Get speed of the specified motor.")
             ->addArgument("Motor", "The motor to get the speed of.", Types::MOTOR)
             ->setImplementation(COMMAND
@@ -147,16 +150,22 @@ namespace robadaCLI
              
             });
 
-            addCommand(pwm, "set")
+        addCommand(pwm, "set")
             ->setDescription("Set speed of the specified motor.")
             ->addArgument("Motor", "The motor to get the speed of.", Types::MOTOR)
             ->addArgument("Velocity", "Velocity, from -1 to 1, to set the motor to.", fcli::builtins::Types::DOUBLE)
-            ->setImplementation(COMMAND
+            ->setImplementation([&](fcli::UserArgs args, std::ostream& out)->bool
             {
                
                 if(!RobadaLib::getInstance().isRobadaConnected())
                 {
                     out<<"Robada not connected.\n";
+                    return true;
+                }
+
+                if(gamepadMode.isRunning())
+                {
+                    out<<"Can't set. Gamepad control is on.\n";
                     return true;
                 }
 
@@ -180,6 +189,58 @@ namespace robadaCLI
 
              
             });
+        
+        auto gamepad = addCommandGroup(pwm, "gamepad")
+            ->setDescription("Enable or disable gamepad (game controller) pwm control.");
+
+        addCommand(gamepad, "on")
+            ->setDescription("Enable gamepad control.")
+            ->setImplementation([&](fcli::UserArgs args, std::ostream& out)->bool
+            {
+               
+                if(!RobadaLib::getInstance().isRobadaConnected())
+                {
+                    out<<"Robada not connected.\n";
+                    return true;
+                }
+
+                try
+                {
+                    gamepadMode.start();
+                    out<<"Gamepad control started with "<<gamepadMode.getGamepadName()<<".\n";
+                }
+                catch(core::GamepadException& e)
+                {
+                    out<<"Couldn't start gamepad control:\n"<<e.what();
+                }
+              
+                return true;
+             
+            });
+
+        addCommand(gamepad, "off")
+            ->setDescription("Disable gamepad control.")
+            ->setImplementation([&](fcli::UserArgs args, std::ostream& out)->bool
+            {
+                // this is the same command as pwm stop basically.
+                // the exact same code actually. minus the printout.
+                if(!RobadaLib::getInstance().isRobadaConnected())
+                {
+                    out<<"Robada not connected.\n";
+                    return true;
+                }
+                
+                gamepadMode.stop();
+                out<<"Gamepad control disabled.\n";
+                robada::Robada& robada = RobadaLib::getInstance().getRobada();        
+                robada.getMotor(robada::Motors::BASE).setPwmSpeed(0.0f).get();
+                robada.getMotor(robada::Motors::SHOULDER).setPwmSpeed(0.0f).get();
+              
+                return true;
+             
+            });
+        
+
 
 
 

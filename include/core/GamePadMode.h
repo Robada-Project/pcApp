@@ -1,0 +1,39 @@
+#pragma once
+#include <mutex>
+#include <wx/joystick.h>
+
+
+namespace core
+{
+
+    class GamepadException : public std::logic_error
+    {
+    public:
+        using std::logic_error::logic_error;
+    };
+
+    
+    class GamepadMode
+    {
+    private:
+        float maxSpeed;
+        std::mutex lock;
+        std::unique_ptr<wxJoystick> controller;
+
+        
+    public:
+        GamepadMode(float maxSpeed);
+        // attempts to start a seperate thread to poll the controller and control the robot.
+        // Throws an exception for an invalid controller.
+        void start();
+        void stop();
+
+        bool isRunning();
+
+        // get name of controller, if controller mode is activated.
+        std::string getGamepadName();
+    private:
+        void onRun();
+        float getOutputLevel(int input, int min, int max);
+    };
+}
