@@ -24,7 +24,7 @@ namespace core
 
         
     public:
-        GamepadMode(float maxSpeed, wxJoystick* joystick);
+        GamepadMode(float maxSpeed, bool doGamepad);
         // attempts to start a seperate thread to poll the controller and control the robot.
         // Throws an exception for an invalid controller.
         void start();

@@ -8,10 +8,10 @@
 using namespace core;
 using namespace robada;
 
-GamepadMode::GamepadMode(float maxSpeed, wxJoystick* joystick)
-    : lock(), controller(joystick), maxSpeed(maxSpeed), running(false)
+GamepadMode::GamepadMode(float maxSpeed, bool doGamepad)
+    : lock(), controller(),  maxSpeed(maxSpeed), running(false)
 {
-
+    if(doGamepad) controller = std::make_unique<wxJoystick>(wxJOYSTICK1);
 }
 
 

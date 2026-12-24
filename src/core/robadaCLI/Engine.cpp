@@ -11,9 +11,9 @@ namespace robadaCLI
 {
     
 
-    Engine::Engine(std::istream& input, std::ostream& output, wxJoystick* joystick) 
+    Engine::Engine(std::istream& input, std::ostream& output, bool doGamepad) 
         : fcli::Engine(input, output, "Robada CLI", "Software for controlling the 3-axis robot Robada.\n\"exit\" or \"quit\" to exit."),
-        gamepadMode(.8, joystick)
+        gamepadMode(.8, doGamepad)
     {
         addType(Types::MOTOR, new MotorType()); 
         registerSharedCommands();  

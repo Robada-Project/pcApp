@@ -20,7 +20,7 @@ ConsolePanel::ConsolePanel(wxWindow* parent, wxFrame* mainWindow, wxJoystick* jo
     output = std::make_unique<std::ostringstream>();
     try
     {   
-        cliEngine = std::make_unique<robadaCLI::Engine>(*input, *output, joystick);
+        cliEngine = std::make_unique<robadaCLI::Engine>(*input, *output, true);
         cliEngine->addCommand(nullptr, "clear")
             ->setDescription("Clears the CLI window.")
             ->setImplementation(
