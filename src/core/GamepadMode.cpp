@@ -8,8 +8,8 @@
 using namespace core;
 using namespace robada;
 
-GamepadMode::GamepadMode(float maxSpeed, wxJoystick* joystick)
-    : lock(), controller(joystick), maxSpeed(maxSpeed), running(false)
+GamepadMode::GamepadMode(float maxSpeed, bool gamepadSupported)
+    : lock(), controller(), maxSpeed(maxSpeed), running(false), gamepadSupported(gamepadSupported)
 {
 
 }
@@ -20,7 +20,7 @@ void GamepadMode::start()
 {
     std::unique_lock l(lock);
 
-    if(controller.get() == nullptr) throw GamepadException("Gamepad support not available in the console. Use the GUI.\n");
+    if(!gamepadSupported) throw GamepadException("Gamepad support not available.\n");
 
     if(running) throw GamepadException("Gamepad mode already on.\n");
 
@@ -29,18 +29,30 @@ void GamepadMode::start()
         throw GamepadException("No Gamepads connected.\n");
     }
     
+    // try to grab the gamepad (We just grab gamepad 0, for now.)
+    controller = std::make_unique<wxJoystick>();
+
+    if(!controller->IsOk())
+    {
+        std::ostringstream error;
+        error << "Gamepad "<< controller->GetProductName()<<" has a problem. Is it connected?\n";
+           setRunning(false);
+        throw GamepadException(error.str());
+    }
+
     // Okay, try to connect a gamepad.
     // Make sure it's good enough for us
     if(controller->GetNumberAxes()<2)
     {
-        running = false;
+    
         std::ostringstream error;
         error << "Gamepad "<< controller->GetProductName()<<" does not have enough axes.\n";
+        setRunning(false);
         throw GamepadException(error.str());
     }
 
     // let's get a move on!
-    running = true;
+    setRunning(true);
     std::thread th(&GamepadMode::onRun, this);
     th.detach();
 }
@@ -81,7 +93,7 @@ void GamepadMode::onRun()
         lock.lock();
     }
 
-    running = false;
+    setRunning(false);
     lock.unlock();
 }
 
@@ -95,7 +107,7 @@ void GamepadMode::stop()
 {
     std::unique_lock l(lock);
 
-    running = false;
+    setRunning(false);
 }
 
 bool GamepadMode::isRunning()
@@ -103,6 +115,17 @@ bool GamepadMode::isRunning()
     std::unique_lock l(lock);
     return running;
 }
+
+void GamepadMode::setRunning(bool isRunning)
+{
+    running = isRunning;
+    if(!running)
+    {
+        // not 100% needed but may as well.
+        controller.reset();
+    }
+}
+
 
 // get name of controller, if controller mode is activated.
 std::string GamepadMode::getGamepadName()

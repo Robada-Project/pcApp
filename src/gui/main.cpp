@@ -11,13 +11,12 @@ enum
 
 bool MyApp::OnInit()
 {
-    wxJoystick* stick= new wxJoystick(wxJOYSTICK1);
-    MyFrame *frame = new MyFrame(stick);
+    MyFrame* frame = new MyFrame();
     frame->Show();
     return true;
 }
 
-MyFrame::MyFrame(wxJoystick* joystick)
+MyFrame::MyFrame()
         : wxFrame(nullptr, wxID_ANY, "Robada pcApp", wxDefaultPosition, wxSize(800, 600))
 {
     wxMenu *menuFile = new wxMenu;
@@ -37,7 +36,8 @@ MyFrame::MyFrame(wxJoystick* joystick)
     wxNotebook* notebook = new wxNotebook(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxNB_TOP);
 
     // setup our current pages.
-    notebook->AddPage(new ConsolePanel(notebook, this, joystick), "Console");
+
+    notebook->AddPage(new ConsolePanel(notebook, this), "Console");
     notebook->AddPage( new TestPanel(notebook), "Test");
     notebook->SetSelection(0);
 

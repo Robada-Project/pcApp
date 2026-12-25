@@ -44,7 +44,7 @@ target_link_libraries(robadaLib simpleble::simpleble)
 
 # pcAppCore
 # shared code that both the console and gui versions use.
-add_library(pcAppCore SHARED 
+add_library(pcAppCore STATIC 
 "src/core/robadaCLI/Engine.cpp" "src/core/robadaCLI/MotorType.cpp"
 "src/core/GamepadMode.cpp")
 target_link_libraries(pcAppCore  wx::net wx::core wx::base)

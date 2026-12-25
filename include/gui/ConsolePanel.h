@@ -51,7 +51,7 @@ private:
     wxTextPos userStartPosition;
 
 public:
-    ConsolePanel(wxWindow* parent, wxFrame* mainWindow, wxJoystick* joystick);
+    ConsolePanel(wxWindow* parent, wxFrame* mainWindow);
 private:
     void OnTextChanged(wxCommandEvent& event);
     void OnUserInput(wxCommandEvent& event);

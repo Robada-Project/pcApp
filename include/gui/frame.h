@@ -12,7 +12,7 @@
 class MyFrame : public wxFrame
 {
 public:
-    MyFrame(wxJoystick* joystick);
+    MyFrame();
  
 private:
     wxStaticText* label;
