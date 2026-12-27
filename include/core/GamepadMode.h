@@ -1,4 +1,5 @@
 #pragma once
+#include <thread>
 #include <mutex>
 #include <memory>
 #include <wx/joystick.h>

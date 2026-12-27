@@ -22,11 +22,8 @@ namespace robadaCLI
 
     void Engine::onExit()
     {
-        std::cout<<"JOB DONE!\n";
         gamepadMode.stop();
-        std::cout<<"JOB DONE!\n";
         RobadaLib::getInstance().disconnectRobada();
-        std::cout<<"JOB DONE!\n";
     }
     void Engine::registerSharedCommands()
     {
