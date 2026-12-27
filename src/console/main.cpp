@@ -29,11 +29,15 @@ int main(void)
         parser.initialize();
 
         while(parser.interpret());
+
+        parser.onExit();
     }
     catch(const std::exception& e)
     {
         std::cerr <<"pcApp crashed with the following exception: "<< e.what() << '\n';
     }
+
+    
     
     return 0;
 }

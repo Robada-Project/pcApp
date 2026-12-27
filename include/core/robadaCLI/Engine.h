@@ -11,6 +11,7 @@ namespace robadaCLI
         core::GamepadMode gamepadMode;
     public:
         Engine(std::istream& input, std::ostream& output, bool gamepadSupported);
+        void onExit();
     private:
         // register commands that are shared between GUI and CLI.
         void registerSharedCommands();

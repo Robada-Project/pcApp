@@ -30,7 +30,7 @@ namespace robada
         // returns whether connection was successful.
         std::future<bool> connectRobada(int timeoutMilliseconds = 5000);
 
-        std::future<void> disconnectRobada();
+        void disconnectRobada();
 
     };
 }

@@ -57,6 +57,12 @@ ConsolePanel::ConsolePanel(wxWindow* parent, wxFrame* mainWindow): wxPanel(paren
 
 }
 
+ConsolePanel::~ConsolePanel()
+{
+    cliEngine->onExit();
+}
+
+
 void ConsolePanel::OnTextChanged(wxCommandEvent& event)
 {
     // prevent the user from deleting text... this doesn't work very well.
@@ -95,7 +101,7 @@ void ConsolePanel::OnUserInput(wxCommandEvent& event)
             // We use the output to transmit the error text, and have the toreturn value signal -1 as an error.
             // I'm not a fan of this.
             output->str("");
-            *output << "pcApp crashed with the following exception: "<< e.what() << "\nPlease restart the application.";
+            *output << "Robada pcApp's CLI raised the following exception:\n"<< e.what() << "\npcApp cannot continue. Click OK to close the application.";
             toReturn = -1; // -1 means everything broke.
         }
 
@@ -124,7 +130,8 @@ void ConsolePanel::OnCommandFinished(wxCommandEvent& event)
     if(event.GetInt() == -1)
     {
         // Okay, things are probably busted, then.
-        (new wxMessageDialog(this, output->str()))->ShowModal();
+        (new wxMessageDialog(this, output->str(), "pcApp Ran into a Problem", wxICON_ERROR))->ShowModal();
+        mainWindow->Close(true);
         return;
     }
 
@@ -152,5 +159,4 @@ void ConsolePanel::OnCommandClear(wxCommandEvent& event)
     userStartPosition = 0;
     textCtrl->Clear();
 }
-
 

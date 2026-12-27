@@ -43,7 +43,7 @@ class ConsolePanel: public wxPanel
 private:
     wxFrame* mainWindow;
     wxTextCtrl* textCtrl;
-    std::unique_ptr<fcli::Engine> cliEngine;
+    std::unique_ptr<robadaCLI::Engine> cliEngine;
     std::unique_ptr<std::istringstream> input;
     std::unique_ptr<std::ostringstream> output;
 
@@ -52,10 +52,12 @@ private:
 
 public:
     ConsolePanel(wxWindow* parent, wxFrame* mainWindow);
+    ~ConsolePanel();
 private:
     void OnTextChanged(wxCommandEvent& event);
     void OnUserInput(wxCommandEvent& event);
     void OnCommandFinished(wxCommandEvent& event);
     void OnCommandClear(wxCommandEvent& event);
+    
 
 };

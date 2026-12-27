@@ -20,7 +20,14 @@ namespace robadaCLI
         RobadaLib::getInstance(); 
     }
 
-
+    void Engine::onExit()
+    {
+        std::cout<<"JOB DONE!\n";
+        gamepadMode.stop();
+        std::cout<<"JOB DONE!\n";
+        RobadaLib::getInstance().disconnectRobada();
+        std::cout<<"JOB DONE!\n";
+    }
     void Engine::registerSharedCommands()
     {
         addCommand(nullptr, "about")
@@ -79,7 +86,7 @@ namespace robadaCLI
                 }
 
                 gamepadMode.stop();
-                RobadaLib::getInstance().disconnectRobada().get();
+                RobadaLib::getInstance().disconnectRobada();
                 out<<"Robada disconnected.\n";
                 return true;
 
@@ -121,7 +128,7 @@ namespace robadaCLI
                 }
 
                 gamepadMode.stop();
-                robada::Robada& robada = RobadaLib::getInstance().getRobada();        
+                robada::Robada& robada = RobadaLib::getInstance().getRobada();  
                 robada.getMotor(robada::Motors::BASE).setPwmSpeed(0.0f).get();
                 robada.getMotor(robada::Motors::SHOULDER).setPwmSpeed(0.0f).get();
                 return true;

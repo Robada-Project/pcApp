@@ -108,7 +108,7 @@ void GamepadMode::stop()
     setRunning(false);
     l.unlock(); // We unlock here so that the gamepad thread can aquire the lock and exit.
     
-    thread.join(); // wait for it to actually stop.
+    if(thread.joinable()) thread.join(); // wait for it to actually stop.
 }
 
 bool GamepadMode::isRunning()
