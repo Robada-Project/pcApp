@@ -48,6 +48,8 @@ Robada& RobadaLib::getRobada()
 std::future<bool> RobadaLib::connectRobada(int timeoutMilliseconds)
 {
     const static std::string DEVICE_NAME ="Robada";
+    
+    requestQueue->start();
 
     return requestQueue->submitRequest<bool>(
     [&]()->bool 
@@ -99,11 +101,17 @@ std::future<bool> RobadaLib::connectRobada(int timeoutMilliseconds)
 
 }
 
-std::future<void> RobadaLib::disconnectRobada()
+void RobadaLib::disconnectRobada()
 {
+    // check if robada is already disconnected.
+    if(robada.get() == nullptr) return;
 
-    return requestQueue->submitRequest<void>(
+    // We submit a request (because disconnecting is a ble thing), but we block for it and then stop the reust queue.
+    std::future<void> future = requestQueue->submitRequest<void>(
     [&]()->void {
         robada.reset();
     });
+
+    future.get();
+    requestQueue->stop();
 }

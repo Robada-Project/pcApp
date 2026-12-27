@@ -8,8 +8,8 @@
 using namespace core;
 using namespace robada;
 
-GamepadMode::GamepadMode(float maxSpeed, bool gamepadSupported)
-    : lock(), controller(), maxSpeed(maxSpeed), running(false), gamepadSupported(gamepadSupported)
+GamepadMode::GamepadMode(float maxSpeed = .1, bool gamepadSupported = true)
+    : maxSpeed(maxSpeed), running(false), gamepadSupported(gamepadSupported), controller(),  lock(), thread()
 {
 
 }
@@ -53,8 +53,7 @@ void GamepadMode::start()
 
     // let's get a move on!
     setRunning(true);
-    std::thread th(&GamepadMode::onRun, this);
-    th.detach();
+    thread = std::thread(&GamepadMode::onRun, this);
 }
 
 void GamepadMode::onRun()
@@ -106,8 +105,10 @@ float GamepadMode::getOutputLevel(int input, int min, int max)
 void GamepadMode::stop()
 {
     std::unique_lock l(lock);
-
     setRunning(false);
+    l.unlock(); // We unlock here so that the gamepad thread can aquire the lock and exit.
+    
+    if(thread.joinable()) thread.join(); // wait for it to actually stop.
 }
 
 bool GamepadMode::isRunning()

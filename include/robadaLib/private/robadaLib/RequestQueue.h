@@ -63,20 +63,27 @@ namespace robada
 
         // class members
     private:
+        std::thread thread;
+        bool isRunning;
         std::mutex lock; // protects the queue.
         std::queue<std::unique_ptr<Servicable>> requests; // not any, it's a RequestBase. But I can't figure out how to specify that.
     public:
         RequestQueue(); 
 
-        // pump the queue. Never returns.
-        void run();
+        void start();
 
+        // blocks until the request queue thread stops. If it is already stopped, has no effect.
+        void stop(); 
+    
         
         template <typename returnType>
         std::future<returnType> submitRequest(std::function<returnType()> func);
 
         template <typename returnType, typename paramType>
         std::future<returnType> submitRequest(std::function<returnType(paramType)> func, paramType param);
+
+    private:
+        void run();
 
     };
 }
