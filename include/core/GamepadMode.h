@@ -13,17 +13,18 @@ namespace core
         using std::logic_error::logic_error;
     };
 
-    
+    // GamepadMode represents the functionality/thread that enables gamepad pwm control.
+    // Is this a smart abstraction? Probably not.
     class GamepadMode
     {
     private:
         float maxSpeed;
-        std::mutex lock;
-       
+        bool gamepadSupported;
+
         bool running;
         std::unique_ptr<wxJoystick> controller;
-
-        bool gamepadSupported;
+        std::mutex lock; // guards running and to a lesser extent controller.
+        std::thread thread;
         
     public:
         GamepadMode(float maxSpeed, bool gamepadSupported);
