@@ -18,7 +18,7 @@ private:
     PwmMotorControl* motorControls[ROBADA_MOTOR_COUNT];
 public:
     PwmPanel(wxWindow* parent);
-
+    void Update();
 private:
 
 };

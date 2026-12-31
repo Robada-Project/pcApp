@@ -38,12 +38,15 @@ MyFrame::MyFrame()
     // setup our current pages.
 
     notebook->AddPage(new ConsolePanel(notebook, this), "Console");
-    notebook->AddPage( new PwmPanel(notebook), "PWM Control");
+    pwmPanel = new PwmPanel(notebook);
+    notebook->AddPage( pwmPanel, "PWM Control");
     notebook->SetSelection(0);
 
     // bind events
     Bind(wxEVT_MENU, &MyFrame::OnAbout, this, wxID_ABOUT);
     Bind(wxEVT_MENU, &MyFrame::OnExit, this, wxID_EXIT);
+
+    Bind(wxEVT_NOTEBOOK_PAGE_CHANGED , &MyFrame::OnPageChanged, this);
    
 }
 
@@ -56,4 +59,12 @@ void MyFrame::OnAbout(wxCommandEvent& event)
 {
     wxMessageBox("This is a wxWidgets Hello World example",
                  "About Hello World", wxOK | wxICON_INFORMATION);
+}
+
+void MyFrame::OnPageChanged(wxBookCtrlEvent& event)
+{
+    if(event.GetSelection()==1) // PWM Control
+    {
+        pwmPanel->Update();
+    }
 }

@@ -3,7 +3,6 @@
 PwmPanel::PwmPanel(wxWindow *parent): wxPanel(parent)
 {
     sizer = new wxBoxSizer( wxVERTICAL );
-    sizer->AddStretchSpacer();
 
     // content...
   
@@ -22,4 +21,12 @@ PwmPanel::PwmPanel(wxWindow *parent): wxPanel(parent)
     
     // setup events.
     //button->Bind(wxEVT_BUTTON, &PwmPanel::OnClick, this);
+}
+
+void PwmPanel::Update()
+{
+    for(int i = 0; i<ROBADA_MOTOR_COUNT; i++)
+    {
+        motorControls[i]->Update();
+    }
 }
