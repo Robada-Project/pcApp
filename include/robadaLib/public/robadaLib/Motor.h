@@ -8,7 +8,7 @@ namespace robada
     // forward declare private members
     class RequestQueue;
 
-    enum class Motors
+    enum class MotorID
     {
         BASE,
         SHOULDER
@@ -29,6 +29,8 @@ namespace robada
         
         std::future<float> getPwmSpeed();
         std::future<void>  setPwmSpeed(float value);
+
+        static std::string getMotorName(MotorID id);
 
     private:
     // this obviously belongs elsewhere but I can't be bothered at the moment.

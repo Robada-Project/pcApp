@@ -59,7 +59,7 @@ target_link_libraries(pcAppCore FCLI)
 
 
 # GUI pcApp
-add_executable(pcApp WIN32 "src/gui/main.cpp" "src/gui/TestPanel.cpp" "src/gui/ConsolePanel.cpp")
+add_executable(pcApp WIN32 "src/gui/main.cpp" "src/gui/PwmPanel.cpp" "src/gui/ConsolePanel.cpp" "src/gui/PwmMotorControl.cpp")
 
 target_include_directories(pcApp PUBLIC "include/gui")
 target_include_directories(pcApp PUBLIC "include/robadaLib/public")

@@ -24,7 +24,7 @@ Robada::~Robada()
     device.disconnect();
 }
 
-Motor& Robada::getMotor(Motors motor)
+Motor& Robada::getMotor(MotorID motor)
 {
     return *motors[static_cast<int>(motor)];
 }

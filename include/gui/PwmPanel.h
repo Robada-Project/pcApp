@@ -5,21 +5,20 @@
 #ifndef WX_PRECOMP
     #include <wx/wx.h>
 #endif
+#include <robadaLib/Robada.h>
+#include <PwmMotorControl.h>
 
 // Yeah, you can tell this is still essentially an overgrown hello world program, can't you.
 // this is just a button you can click, basically. 
 
-class TestPanel :public wxPanel
+class PwmPanel :public wxPanel
 {
 private:
-    bool clicked;
     wxBoxSizer* sizer;
-    wxStaticText* label;
-    wxButton* button;
-
+    PwmMotorControl* motorControls[ROBADA_MOTOR_COUNT];
 public:
-    TestPanel(wxWindow* parent);
+    PwmPanel(wxWindow* parent);
 
 private:
-    void OnClick(wxCommandEvent& event);
+
 };

@@ -106,8 +106,8 @@ namespace robadaCLI
                 }
 
                 robada::Robada& robada = RobadaLib::getInstance().getRobada();
-                out << "Base: "<< robada.getMotor(robada::Motors::BASE).getPwmSpeed().get()<<
-                    "\nShoulder: " << robada.getMotor(robada::Motors::SHOULDER).getPwmSpeed().get()<<"\n";
+                out << "Base: "<< robada.getMotor(robada::MotorID::BASE).getPwmSpeed().get()<<
+                    "\nShoulder: " << robada.getMotor(robada::MotorID::SHOULDER).getPwmSpeed().get()<<"\n";
                 return true;
 
              
@@ -126,8 +126,8 @@ namespace robadaCLI
 
                 gamepadMode.stop();
                 robada::Robada& robada = RobadaLib::getInstance().getRobada();  
-                robada.getMotor(robada::Motors::BASE).setPwmSpeed(0.0f).get();
-                robada.getMotor(robada::Motors::SHOULDER).setPwmSpeed(0.0f).get();
+                robada.getMotor(robada::MotorID::BASE).setPwmSpeed(0.0f).get();
+                robada.getMotor(robada::MotorID::SHOULDER).setPwmSpeed(0.0f).get();
                 return true;
 
              
@@ -147,7 +147,7 @@ namespace robadaCLI
                 }
 
                 robada::Robada& robada = RobadaLib::getInstance().getRobada();
-                out << "Speed: "<< robada.getMotor(*static_cast<robada::Motors*>(args["Motor"]))
+                out << "Speed: "<< robada.getMotor(*static_cast<robada::MotorID*>(args["Motor"]))
                     .getPwmSpeed().get()<<"\n";
                 return true;
 
@@ -174,7 +174,7 @@ namespace robadaCLI
                 }
 
                 float velocity = *static_cast<double*>(args["Velocity"]);
-                robada::Motors motor = *static_cast<robada::Motors*>(args["Motor"]);
+                robada::MotorID motor = *static_cast<robada::MotorID*>(args["Motor"]);
 
                 robada::Robada& robada = RobadaLib::getInstance().getRobada();
 
@@ -237,8 +237,8 @@ namespace robadaCLI
                 gamepadMode.stop();
                 out<<"Gamepad control disabled.\n";
                 robada::Robada& robada = RobadaLib::getInstance().getRobada();        
-                robada.getMotor(robada::Motors::BASE).setPwmSpeed(0.0f).get();
-                robada.getMotor(robada::Motors::SHOULDER).setPwmSpeed(0.0f).get();
+                robada.getMotor(robada::MotorID::BASE).setPwmSpeed(0.0f).get();
+                robada.getMotor(robada::MotorID::SHOULDER).setPwmSpeed(0.0f).get();
               
                 return true;
              

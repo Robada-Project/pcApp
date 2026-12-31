@@ -1,7 +1,7 @@
-#include "app.h"
-#include "frame.h"
-#include "TestPanel.h"
-#include "ConsolePanel.h"
+#include <app.h>
+#include <frame.h>
+#include <PwmPanel.h>
+#include <ConsolePanel.h>
 #include <wx/notebook.h>
 
 enum
@@ -38,7 +38,7 @@ MyFrame::MyFrame()
     // setup our current pages.
 
     notebook->AddPage(new ConsolePanel(notebook, this), "Console");
-    notebook->AddPage( new TestPanel(notebook), "Test");
+    notebook->AddPage( new PwmPanel(notebook), "PWM Control");
     notebook->SetSelection(0);
 
     // bind events

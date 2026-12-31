@@ -20,6 +20,6 @@ namespace robada
         Robada(RequestQueue& queue, SimpleBLE::Peripheral robada);
         ~Robada();
 
-        Motor& getMotor(Motors motor);
+        Motor& getMotor(MotorID motor);
     };
 }

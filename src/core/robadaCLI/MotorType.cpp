@@ -13,14 +13,14 @@ bool MotorType::CheckStringIsOfType(std::string token)
 void* MotorType::ConvertStringToType(std::string token)
 {
 
-    robada::Motors motor = robada::Motors::BASE;
-    if(token == "base") motor = robada::Motors::BASE;
-    if(token == "shoulder") motor = robada::Motors::SHOULDER;
-    return new robada::Motors(motor);
+    robada::MotorID motor = robada::MotorID::BASE;
+    if(token == "base") motor = robada::MotorID::BASE;
+    if(token == "shoulder") motor = robada::MotorID::SHOULDER;
+    return new robada::MotorID(motor);
 
 }
 
 void MotorType::DeleteValue(void* value)
 {
-    delete static_cast<robada::Motors*>(value);
+    delete static_cast<robada::MotorID*>(value);
 }

@@ -34,6 +34,21 @@ std::future<void> Motor::setPwmSpeed(float value)
     });
 }
 
+std::string Motor::getMotorName(MotorID id)
+{
+    switch(id)
+    {
+        case MotorID::BASE:
+            return "Base Motor";
+        case MotorID::SHOULDER:
+            return "Shoulder Motor";
+    }
+
+    return "Unknown Motor";
+}
+
+
+
 kvn::bytearray Motor::floatAsBytes(float f)
 {
     char copyTo [sizeof(float)];

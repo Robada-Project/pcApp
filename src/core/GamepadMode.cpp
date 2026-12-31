@@ -83,8 +83,8 @@ void GamepadMode::onRun()
         lock.unlock();
 
         robada::Robada& robada = RobadaLib::getInstance().getRobada();
-        robada.getMotor(Motors::BASE).setPwmSpeed(baseSpeed).get();
-        robada.getMotor(Motors::SHOULDER).setPwmSpeed(shoulderSpeed).get();
+        robada.getMotor(MotorID::BASE).setPwmSpeed(baseSpeed).get();
+        robada.getMotor(MotorID::SHOULDER).setPwmSpeed(shoulderSpeed).get();
 
 
         // take a nap
